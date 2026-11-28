@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>IQ Capital Updates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..700&family=Playfair+Display:ital,wght@1,400..600&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: Petrol-Hero mit Rasterpunkten und Zackenkante, danach weiße Seite in einer 1120px-Spalte.
+     Neuheiten als große gemalte Kacheln in IQ-Grün, Anpassungen als ruhige Zeitleiste. */
+  --ink:#041D21;      /* Petrol: Hero, Text, Buttons */
+  --paper:#FFFFFF;
+  --muted:#4F5F5B;    /* Fließtext zweiter Ordnung */
+  --quiet:#62716D;    /* Anpassungen, bewusst leiser */
+  --line:#DDE8E4;
+  --fog:#F5F9F8;      /* mint-getönte Flächen */
+  --mint:#D0EED4;
+  --good:#147A5A;     /* Akzentgrün, lesbar auf Weiß */
+  --display:Geist,"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --accent:"Playfair Display",Georgia,serif;
+  --hand:"Reenie Beanie","Bradley Hand",cursive;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--display);font-weight:400;font-size:18px;line-height:1.5;letter-spacing:-.01em;padding-bottom:84px}
+h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance;color:var(--ink)}
+h1 em,h2 em{font-family:var(--accent);font-style:italic;font-weight:500;letter-spacing:-.025em}
+h2{font-size:clamp(38px,5.2vw,60px);line-height:1.06;letter-spacing:-.04em}
+h2 em{color:var(--good)}
+h3{font-size:clamp(29px,3.5vw,42px);line-height:1.12;letter-spacing:-.035em}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;letter-spacing:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #1AA87F;outline-offset:3px;border-radius:6px}
+.wrap{max-width:1168px;margin:0 auto;padding-left:24px;padding-right:24px}
+.lede{font-size:20px;color:var(--muted);max-width:30em}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(90% 70% at 50% 125%,#0B5A47 0%,rgba(4,29,33,0) 68%),var(--ink);color:#fff}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(135,248,231,.5) 1.1px,rgba(135,248,231,0) 1.7px) 0 0/13px 13px;-webkit-mask-image:radial-gradient(70% 62% at 50% 108%,#000 0%,rgba(0,0,0,0) 72%);mask-image:radial-gradient(70% 62% at 50% 108%,#000 0%,rgba(0,0,0,0) 72%)}
+.notes{position:absolute;inset:0;pointer-events:none;font-family:var(--hand);font-size:clamp(26px,3vw,40px);line-height:1;color:rgba(208,238,212,.3)}
+.notes span{position:absolute;animation:note 1.2s both;transition:translate .6s cubic-bezier(.2,.7,.2,1)}
+.notes span:nth-child(1){left:4%;top:24%;rotate:-14deg;animation-delay:.9s}
+.notes span:nth-child(2){left:10%;top:58%;rotate:8deg;animation-delay:1.1s}
+.notes span:nth-child(3){left:22%;top:84%;rotate:-6deg;animation-delay:1.5s}
+.notes span:nth-child(4){left:2%;top:88%;rotate:-18deg;animation-delay:1.3s}
+.notes span:nth-child(5){right:23%;top:83%;rotate:5deg;animation-delay:1.6s}
+.notes span:nth-child(6){right:8%;top:58%;rotate:-9deg;animation-delay:1.2s}
+.notes span:nth-child(7){right:4%;top:24%;rotate:12deg;animation-delay:1s}
+.notes span:nth-child(8){right:2%;top:89%;rotate:-4deg;animation-delay:1.4s}
+@keyframes note{from{opacity:0;scale:.9}to{opacity:1;scale:1}}
+.top{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:18px}
+.brand{color:#fff;text-decoration:none;font-weight:600;font-size:19px;letter-spacing:-.03em;padding:10px 0}
+.lang{position:relative;display:inline-flex;gap:2px;padding:4px;border-radius:60px;background:rgba(255,255,255,.12)}
+.lang button{position:relative;z-index:1;min-width:46px;min-height:36px;padding:6px 12px;border:0;border-radius:60px;background:none;color:rgba(255,255,255,.78);font-size:14px;font-weight:500;transition:color .3s}
+.lang button[aria-pressed="true"]{color:var(--ink)}
+.lang .thumb{background:var(--mint)}
+.hero-in{position:relative;max-width:900px;margin:0 auto;padding:clamp(56px,8vw,96px) 24px clamp(110px,13vw,160px);display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+h1{color:#fff;font-size:clamp(42px,6.8vw,88px);line-height:1.08;letter-spacing:-.045em;margin-bottom:6px}
+h1 em{color:var(--mint);font-size:1.04em}
+h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.1em .14em .2em;margin:-.1em -.14em -.2em}
+h1 .w>span{display:inline-block;animation:up .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes up{from{translate:0 115%}to{translate:0 0}}
+.sub{font-size:clamp(20px,2.5vw,27px);letter-spacing:-.03em;animation:fade .9s .45s both}
+.hero .lede{color:rgba(214,238,231,.78);max-width:29em;animation:fade .9s .6s both}
+@keyframes fade{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+.jump{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px;animation:fade .9s .75s both}
+.jump a{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:12px 22px;border-radius:60px;background:rgba(208,238,212,.14);color:#fff;font-size:17px;text-decoration:none;transition:background .25s,scale .25s}
+.jump a:hover{background:rgba(208,238,212,.24);scale:1.02}
+.jump a.solid{background:var(--mint);color:var(--ink);font-weight:500}
+.jump a.solid:hover{background:#E2F6E5}
+.jump b{font-weight:600;min-width:26px;height:26px;padding:0 8px;border-radius:13px;display:inline-grid;place-items:center;font-size:14px;background:rgba(208,238,212,.2)}
+.jump .solid b{background:var(--ink);color:var(--mint)}
+.jump em{font-style:normal;font-size:15px;color:rgba(214,238,231,.82)}
+.scallop{height:10px;background:radial-gradient(circle at 8px 0,var(--ink) 7px,rgba(4,29,33,0) 7.6px) repeat-x;background-size:16px 10px}
+
+/* Pillen-Navigation */
+.spy{position:sticky;top:14px;z-index:20;width:fit-content;max-width:calc(100% - 32px);margin:44px auto 0;display:flex;gap:2px;padding:4px;border-radius:60px;background:rgba(232,242,238,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);overflow-x:auto}
+.spy a,.seg button{position:relative;z-index:1;flex:none;padding:9px 16px;border-radius:60px;font-size:15px;color:var(--muted);text-decoration:none;white-space:nowrap;transition:color .3s}
+.spy a.on,.seg button[aria-pressed="true"]{color:#fff}
+.thumb{position:absolute;z-index:0;top:4px;left:0;height:calc(100% - 8px);width:0;border-radius:60px;background:var(--ink);transition:translate .45s cubic-bezier(.3,.8,.2,1),width .45s cubic-bezier(.3,.8,.2,1)}
+
+/* Sektionen */
+.sec{padding-top:clamp(84px,10vw,128px);scroll-margin-top:20px}
+.center{display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px;margin-bottom:clamp(56px,7vw,88px)}
+.feature{display:flex;flex-wrap:wrap;align-items:center;gap:40px clamp(40px,6vw,80px);margin-bottom:clamp(72px,9vw,120px)}
+.feature.flip{flex-direction:row-reverse}
+.tile{flex:1 1 440px;min-width:0;position:relative;overflow:hidden;border-radius:14px;min-height:440px;display:flex;align-items:flex-end;padding:clamp(40px,6vw,72px) clamp(20px,5vw,60px) 0;background:var(--mint)}
+.paint{position:absolute;left:-10%;top:-10%;width:120%;height:120%;animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{from{translate:-3% -2%}to{translate:3% 2%}}
+.win{position:relative;flex:1;min-width:0;background:rgba(255,255,255,.96);border-radius:10px 10px 0 0;padding:20px 24px 34px;font-size:15px;color:var(--ink);box-shadow:0 30px 60px -30px rgba(4,29,33,.55);translate:var(--px,0) var(--py,0);transition:translate .5s cubic-bezier(.2,.7,.2,1)}
+.dots{display:flex;gap:6px;margin-bottom:18px}
+.dots i{width:10px;height:10px;border-radius:50%;background:#DCE8E3}
+.win-t{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;font-weight:600;font-size:17px;margin-bottom:14px}
+.win-t span{font-weight:400;font-size:15px;color:var(--muted)}
+.copy{flex:1 1 380px;min-width:0}
+.copy p{margin-top:22px;font-size:20px;color:var(--muted)}
+.copy p.fine{font-size:16px;margin-top:14px}
+.facts{display:flex;flex-wrap:wrap;gap:14px 40px;margin:28px 0 0;font-size:16px}
+.facts dt{color:var(--muted)}
+.facts dd{margin:2px 0 0;font-weight:500;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;white-space:nowrap;min-height:48px;padding:12px 24px;border-radius:60px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);font-size:16px;font-weight:500;text-decoration:none;transition:background .25s,color .25s}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.fill{background:var(--ink);color:#fff}
+.btn.fill:hover{background:#0B5A47;border-color:#0B5A47}
+.copy .btn{margin-top:30px}
+
+/* Kennzahlen im Fenster */
+.rules{margin:0}
+.rules div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-top:1px solid #E6EEEB}
+.rules dt{color:var(--muted)}
+.rules dd{margin:0;padding:5px 12px;border-radius:6px;background:var(--mint);font-weight:500;text-align:right}
+
+/* Varianten-Tabelle neben der Kachel */
+.vt{width:100%;margin-top:26px;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}
+.vt caption{text-align:left;font-size:14px;color:var(--muted);padding-bottom:8px}
+.vt th,.vt td{text-align:left;padding:11px 10px 11px 0;border-top:1px solid var(--line);font-weight:500;color:var(--ink);vertical-align:baseline}
+.vt tr:last-child th,.vt tr:last-child td{border-bottom:1px solid var(--line)}
+.vt thead th{font-size:14px;font-weight:400;color:var(--muted);border-top:0}
+.vt tbody th{font-weight:400;color:var(--muted)}
+
+/* Szene: Auszahlungsweg */
+.route{margin-top:6px;margin-bottom:20px}
+.route .lab{font-size:14px;color:var(--ink);font-weight:500}
+.track{position:relative;height:0;margin:16px 7px 0;border-top:2.5px solid var(--ink)}
+.track i{position:absolute;top:-8px;width:14px;height:14px;margin-left:-7px;border-radius:50%}
+.track .stop{background:#fff;border:2px solid var(--ink)}
+.track .end{left:100%;z-index:2;background:#fff;border:2px solid var(--good);animation:land 7s infinite}
+.track .dot{left:0;background:var(--ink);animation:fast 7s infinite cubic-bezier(.3,0,.2,1)}
+.marks{position:relative;height:22px;margin:10px 7px 0;font-size:12.5px;color:var(--muted)}
+.marks span{position:absolute;translate:-50% 0;white-space:nowrap}
+.marks .first{left:-7px;translate:0 0}
+.marks .arr{right:-7px;translate:0 0;color:var(--good);font-weight:600;animation:arr 7s infinite}
+@keyframes fast{0%{left:0}22%,100%{left:100%}}
+@keyframes land{0%,20%{background:#fff;scale:1}25%{background:var(--good);scale:1.5}33%,96%{background:var(--good);scale:1}100%{background:#fff}}
+@keyframes arr{0%,20%{opacity:0;translate:0 6px}29%,95%{opacity:1;translate:0 0}100%{opacity:0;translate:0 0}}
+
+/* Hinweis unter den Kacheln */
+.teaser{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding:28px clamp(22px,4vw,40px);border-radius:14px;background:var(--ink);color:rgba(214,238,231,.86)}
+.teaser .tag{flex:none;font-family:var(--hand);font-size:32px;line-height:1;color:var(--mint);rotate:-3deg}
+.teaser p{flex:1 1 420px;font-size:20px}
+.teaser b{font-weight:500;color:#fff}
+
+/* Zeitleiste: Anpassungen */
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px clamp(40px,7vw,96px);align-items:start}
+.split-head{position:sticky;top:96px;display:flex;flex-direction:column;gap:20px}
+#anpassungen h2 em{color:var(--quiet)}
+.count{font-size:18px;color:var(--muted)}
+.count b{display:block;font-weight:600;font-size:clamp(72px,9vw,116px);line-height:.95;letter-spacing:-.06em;color:var(--ink);font-variant-numeric:tabular-nums}
+.timeline{position:relative;list-style:none;margin:0;padding:0;border-left:1.5px solid var(--line)}
+.timeline::after{content:"";position:absolute;left:-1.5px;top:0;width:1.5px;height:calc(var(--p,0)*100%);background:var(--ink)}
+.change{position:relative;padding:0 0 56px 44px;color:var(--quiet)}
+.change:last-child{padding-bottom:8px}
+.change::before{content:"";position:absolute;z-index:1;left:-6.5px;top:9px;width:8px;height:8px;border-radius:50%;background:#fff;border:1.5px solid #8C9B96}
+.when{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font-size:20px}
+.when time{font-variant-numeric:tabular-nums;color:#33443F;font-weight:500}
+.change h3{margin-top:14px;font-size:27px;line-height:1.2;letter-spacing:-.03em;color:#33443F}
+.change p{margin-top:10px;max-width:32em}
+.diff{margin-top:18px;max-width:520px;border-radius:8px;background:var(--fog);border:1px solid var(--line);padding:6px 18px;font-size:16px}
+.diff .size{display:block;padding:12px 0 2px;font-weight:500;color:#24332F}
+.diff div{display:flex;justify-content:space-between;gap:16px;padding:10px 0}
+.diff div+div{border-top:1px solid var(--line)}
+.diff div+.size{border-top:1px solid var(--line)}
+.diff s{text-decoration:none;text-align:right;background:linear-gradient(currentColor,currentColor) no-repeat 0 55%/0 1.5px;transition:background-size .7s .35s}
+.diff strong{font-weight:500;color:#24332F;text-align:right;background:linear-gradient(var(--mint),var(--mint)) no-repeat 0 88%/0 46%;transition:background-size .7s 1s}
+.in .diff s{background-size:100% 1.5px}
+.in .diff strong{background-size:100% 46%}
+.change .facts dd{color:#33443F}
+.change .facts dt{color:var(--quiet)}
+.points{margin:16px 0 0;padding:0 0 0 20px;max-width:32em}
+.points li{margin-top:6px}
+.dls{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.dl{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 20px;border-radius:60px;border:1.5px solid #33443F;color:#24332F;font-size:16px;font-weight:500;text-decoration:none;transition:background .25s,color .25s}
+.dl:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.dl small{font-size:13px;font-weight:400;opacity:.75}
+.note{margin-top:8px;padding-top:40px;border-top:1px solid var(--line);font-size:20px;color:var(--muted);max-width:34em}
+.note a{font-weight:500;color:var(--ink)}
+
+/* Check */
+.form{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;margin-bottom:30px}
+.field{display:flex;flex-direction:column;gap:8px;font-size:16px;color:var(--muted)}
+.field input{font:inherit;font-weight:500;color:var(--ink);min-height:52px;padding:10px 16px;border-radius:10px;border:1.5px solid var(--ink);background:#fff}
+.seg{position:relative;display:inline-flex;gap:2px;padding:4px;border-radius:60px;background:#E8F2EE}
+.seg button{border:0;background:none;min-height:44px}
+.sum{display:flex;align-items:baseline;gap:14px;margin-bottom:8px;font-size:20px;color:var(--muted)}
+.sum b{font-weight:600;font-size:68px;line-height:1;letter-spacing:-.05em;color:var(--ink);display:inline-block;font-variant-numeric:tabular-nums}
+.sum b.pop{animation:pop .45s cubic-bezier(.3,1.6,.4,1)}
+@keyframes pop{from{scale:.6;opacity:0}to{scale:1;opacity:1}}
+.res{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.res li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:4px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.res b{display:block;font-weight:500;font-size:20px;color:var(--ink);transition:color .3s}
+.res .why{font-size:16px;color:var(--muted)}
+.res .v{font-size:16px;font-weight:600;color:var(--good)}
+.res li.no b,.res li.no .v{color:var(--quiet);font-weight:400}
+.res li.opt .v{color:var(--ink)}
+.res li.flash .v{animation:pop .4s cubic-bezier(.3,1.6,.4,1)}
+.small{margin-top:16px;font-size:15px;color:var(--muted)}
+
+/* Fragen */
+.faq{margin-top:40px;border-bottom:1px solid var(--line)}
+.faq details{border-top:1px solid var(--line);interpolate-size:allow-keywords}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font-size:20px;color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{flex:none;transition:rotate .3s}
+.faq details[open] summary svg{rotate:180deg}
+.faq details::details-content{height:0;overflow:hidden;transition:height .35s ease,content-visibility .35s allow-discrete}
+.faq details[open]::details-content{height:auto}
+.faq p{padding-bottom:24px;max-width:36em;color:var(--muted)}
+
+footer{padding:96px 24px 56px;text-align:center}
+footer .mark{font-weight:600;font-size:17px;letter-spacing:-.03em;color:var(--ink)}
+footer p{margin:14px auto 0;max-width:40em;font-size:14px;color:var(--muted)}
+
+/* Leiste unten */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);translate:0 110%;transition:translate .5s cubic-bezier(.2,.8,.2,1)}
+.bar.show{translate:0 0}
+.bar-in{max-width:1480px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px 24px}
+.bar b{display:block;font-weight:500;font-size:18px;color:var(--ink)}
+.bar span{font-size:15px;color:var(--muted)}
+
+/* Einblenden beim Scrollen: Ruhezustand ist sichtbar */
+.rv.in{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
+
+@media (max-width:860px){
+  .split{grid-template-columns:minmax(0,1fr)}
+  .split-head{position:static}
+  .tile{min-height:0}
+  .notes span:nth-child(3),.notes span:nth-child(5){display:none}
+  .bar span{display:none}
+}
+@media (max-width:560px){
+  .notes{color:rgba(208,238,212,.2)}
+  .notes span:nth-child(1),.notes span:nth-child(2),.notes span:nth-child(6),.notes span:nth-child(7){display:none}
+  .spy a{padding:9px 11px;font-size:14px}
+  .res li{grid-template-columns:minmax(0,1fr)}
+  .win{padding:18px 16px 30px}
+  .vt{font-size:14.5px}
+  .bar b{font-size:16px}
+  .bar .btn{padding:12px 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .track .dot{left:100%}
+  .track .end{background:var(--good)}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="notes" aria-hidden="true">
+    <span data-d="14" data-t="n1">ab 01.12.</span><span data-d="-10">Flex</span><span data-d="8" data-t="n3">für alle?</span><span data-d="-16" data-t="n4">neu</span>
+    <span data-d="12" data-t="n5">Kaufdatum</span><span data-d="-12">Rapid 25K</span><span data-d="18">Rise</span><span data-d="-8">Drawdown</span>
+  </div>
+  <div class="wrap top">
+    <a class="brand" href="https://iqcapital.io">IQ Capital</a>
+    <div class="lang" id="lang" role="group" aria-label="Sprache / Language">
+      <span class="thumb" aria-hidden="true"></span>
+      <button type="button" id="lang-de" data-lang="de" aria-pressed="true" aria-label="Deutsch">DE</button>
+      <button type="button" id="lang-en" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+    </div>
+  </div>
+  <div class="hero-in">
+    <h1 data-t="h1"><span class="w"><span>Unsere</span></span> <em><span class="w" style="--d:.09s"><span>neuesten</span></span> <span class="w" style="--d:.18s"><span>Updates</span></span></em></h1>
+    <p class="sub" data-t="sub">Was neu ist. Und was wir zum 01.12. anpassen.</p>
+    <p class="lede" data-t="lede">Neue Pläne, schnellere Auszahlungen und ein Regelwerk für konsistenteres, nachhaltigeres und besseres Trading. Mit dem Datum, ab dem es gilt, und den Accounts, für die es gilt.</p>
+    <div class="jump">
+      <a class="solid" href="#neu"><span data-t="j1">Das ist neu</span> <b>3</b></a>
+      <a href="#anpassungen"><span data-t="j2">Das passen wir an</span> <b>2</b><em id="cd-hero"></em></a>
+    </div>
+  </div>
+</header>
+<div class="scallop" aria-hidden="true"></div>
+
+<div class="page">
+<nav class="spy" id="spy" aria-label="Bereiche der Seite">
+  <span class="thumb" aria-hidden="true"></span>
+  <a href="#neu" class="on" data-t="s1">Neu</a>
+  <a href="#anpassungen" data-t="s2">Anpassungen</a>
+  <a href="#check" data-t="s3">Betrifft mich das?</a>
+  <a href="#fragen" data-t="s4">Fragen</a>
+</nav>
+
+<main>
+<section id="neu" class="wrap sec">
+  <header class="center rv">
+    <h2 data-t="a_h">Das ist <em>neu</em></h2>
+    <p class="lede" data-t="a_l">Zwei neue Wege in dein Futures-Funding. Und ein schnellerer Weg zu deinem Payout.</p>
+  </header>
+
+  <article class="feature rv" id="rapid">
+    <div class="tile">
+      <canvas class="paint" data-pal="mint" data-seed="7" aria-hidden="true"></canvas>
+      <div class="win">
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="win-t"><span style="font:inherit;color:inherit">Rapid 25K</span> <span>Futures</span></div>
+        <dl class="rules">
+          <div><dt data-t="l_price">Preis</dt><dd data-t="rp_price">$79 mit 80 % Rabatt</dd></div>
+          <div><dt>Max Drawdown</dt><dd data-t="v1000">$1.000</dd></div>
+          <div><dt data-t="l_con">Kontrakte</dt><dd data-t="v_con">1 Mini / 10 Micros</dd></div>
+          <div><dt>Profit Split</dt><dd>80/20</dd></div>
+          <div><dt data-t="l_max">Max. Accounts</dt><dd>5</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="copy">
+      <h3 data-t="rp_h">Rapid 25K: der neue Einstieg in Futures</h3>
+      <p data-t="rp_p">Rapid gibt es jetzt auch in der Größe 25K. Damit kannst du Rapid zu einem kleinen Preis testen. Wie gewohnt als Challenge, als 1D Funded und als 3D Funded.</p>
+      <table class="vt">
+        <thead><tr><th></th><th>Challenge</th><th>1D Funded</th><th>3D Funded</th></tr></thead>
+        <tbody>
+          <tr><th>Profit Target</th><td data-t="v1500">$1.500</td><td>–</td><td>–</td></tr>
+          <tr><th>Daily Loss Limit</th><td data-t="v_none1">Keins</td><td>$500</td><td data-t="v_none2">Keins</td></tr>
+          <tr><th>Consistency</th><td>40 %</td><td>–</td><td>40 %</td></tr>
+        </tbody>
+      </table>
+      <dl class="facts">
+        <div><dt data-t="f_from_a">Gilt ab</dt><dd data-t="d_launch_a">01.12.2026</dd></div>
+        <div><dt data-t="f_for_a">Gilt für</dt><dd data-t="rp_for">Alle neuen Rapid-25K-Accounts</dd></div>
+      </dl>
+    </div>
+  </article>
+
+  <article class="feature flip rv" id="flex">
+    <div class="tile">
+      <canvas class="paint" data-pal="deep" data-seed="19" aria-hidden="true"></canvas>
+      <div class="win">
+        <div class="win-t"><span style="font:inherit;color:inherit">Flex 25K</span> <span>Futures</span></div>
+        <dl class="rules">
+          <div><dt data-t="l_price2">Preis</dt><dd data-t="fx_price">$95 mit 80 % Rabatt</dd></div>
+          <div><dt>Profit Target</dt><dd data-t="v1500b">$1.500</dd></div>
+          <div><dt>Max Drawdown</dt><dd data-t="v1000b">$1.000</dd></div>
+          <div><dt>Daily Loss Limit</dt><dd>$650</dd></div>
+          <div><dt data-t="l_con2">Kontrakte</dt><dd data-t="v_con2">1 Mini / 10 Micros</dd></div>
+          <div><dt>Consistency Rule</dt><dd data-t="v_nonec">Keine</dd></div>
+          <div><dt data-t="l_max2">Max. Accounts</dt><dd>5</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="copy">
+      <h3 data-t="fx_h">Flex ist voll gelauncht. Jetzt auch als 25K</h3>
+      <p data-t="fx_p">Flex steht jetzt allen offen und bekommt mit dem 25K einen neuen, kleinen Plan ohne Consistency Rule. Zum Launch haben wir Minimum Profit Day, Payout-Zyklen und Kontrakte leicht angepasst.</p>
+      <p class="fine" data-t="fx_mpl">Lieber ohne Daily Loss Limit? Den Flex 25K gibt es auch mit Max Position Loss: $125 mit 80 % Rabatt.</p>
+      <table class="vt">
+        <caption data-t="fx_cap">Minimum Profit Day bei Flex</caption>
+        <thead><tr><th>25K</th><th>50K</th><th>100K</th></tr></thead>
+        <tbody><tr><td>$150</td><td>$250</td><td>$500</td></tr></tbody>
+      </table>
+      <dl class="facts">
+        <div><dt data-t="f_from_b">Gilt ab</dt><dd data-t="d_launch_b">01.12.2026</dd></div>
+        <div><dt data-t="f_for_b">Gilt für</dt><dd data-t="fx_for">Alle neuen Flex-Accounts</dd></div>
+      </dl>
+      <a class="btn" href="https://iqcapital.io" data-t="fx_btn">Flex ansehen</a>
+    </div>
+  </article>
+
+  <article class="feature rv" id="rise">
+    <div class="tile">
+      <canvas class="paint" data-pal="mint" data-seed="31" aria-hidden="true"></canvas>
+      <div class="win">
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="win-t"><span data-t="w1" style="font:inherit;color:inherit">Dein Payout</span> <span>Rise</span></div>
+        <div class="route" aria-hidden="true">
+          <span class="lab" data-t="w5">Jeder Schritt sichtbar</span>
+          <div class="track"><i class="stop" style="left:0"></i><i class="stop" style="left:50%"></i><i class="end"></i><i class="dot"></i></div>
+          <div class="marks"><span class="first" data-t="w2">Angefordert</span><span style="left:50%" data-t="w3">Unterwegs</span><span class="arr" data-t="w6">Angekommen</span></div>
+        </div>
+        <dl class="rules">
+          <div><dt data-t="r_int">International</dt><dd data-t="r_live">Live</dd></div>
+          <div><dt data-t="r_eu">In der EU</dt><dd data-t="r_wip">Launch in Arbeit</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="copy">
+      <h3 data-t="r_h">Dein Payout läuft international jetzt über Rise</h3>
+      <p data-t="r_p">Internationale Auszahlungen schicken wir ab sofort über Rise. Das heißt für dich: extrem schnelle Payouts, bei denen du jeden Schritt nachvollziehen kannst. Für die EU ist der Launch in Arbeit.</p>
+      <p class="fine" data-t="r_fine">Die Einladung zu Rise geht an die E-Mail-Adresse deines IQ-Capital-Accounts.</p>
+      <dl class="facts">
+        <div><dt data-t="f_since">Gilt seit</dt><dd data-t="r_since">Jetzt live</dd></div>
+        <div><dt data-t="f_for_c">Gilt für</dt><dd data-t="r_for">Auszahlungen außerhalb der EU</dd></div>
+        <div><dt data-t="f_buy">Kaufdatum</dt><dd data-t="r_buy">Spielt keine Rolle</dd></div>
+      </dl>
+    </div>
+  </article>
+
+  <aside class="teaser rv" id="kalender">
+    <span class="tag" data-t="xm_tag">Außerdem ab 01.12.</span>
+    <p data-t="xm_p"><b>Unser Weihnachtskalender geht live.</b> Ab dem 01.12. findest du auf iqcapital.io jeden Tag unsere besten Angebote und Gewinne. Dazu melden wir uns noch gesondert bei dir.</p>
+  </aside>
+</section>
+
+<section id="anpassungen" class="wrap sec split">
+  <header class="split-head rv">
+    <h2 data-t="b_h">Das passen wir <em>an</em></h2>
+    <p class="lede" data-t="b_l">Zwei Anpassungen, beide mit Datum. Sie sorgen dafür, dass wir konsistenteres, nachhaltigeres und besseres Trading ermöglichen können.</p>
+    <p class="count" id="cd-big" hidden><b>0</b><span></span></p>
+  </header>
+  <div>
+    <ol class="timeline" id="next-list">
+      <li class="change rv" id="drawdown" data-ab="2026-12-01">
+        <div class="when"><time datetime="2026-12-01">01.12.2026</time><span class="state">Angekündigt</span></div>
+        <h3 data-t="dd_h">Core: neuer Max Drawdown</h3>
+        <p data-t="dd_p">Bei Core arbeitest du künftig mit einem engeren Max Drawdown. Das gilt für beide Varianten (Daily Loss Limit und Max Position Loss), in der Challenge, in der Funded-Phase und bei Instant Funded. So zahlt sich sauberes Risikomanagement noch klarer aus.</p>
+        <div class="diff">
+          <span class="size">Core 50K</span>
+          <div><span data-t="old1">Bisher</span><s data-t="dd_o50">$3.000 Max Drawdown</s></div>
+          <div><span data-t="new1">Neu</span><strong data-t="dd_n50">$2.000 Max Drawdown</strong></div>
+          <span class="size">Core 100K</span>
+          <div><span data-t="old2">Bisher</span><s data-t="dd_o100">$5.000 Max Drawdown</s></div>
+          <div><span data-t="new2">Neu</span><strong data-t="dd_n100">$3.000 Max Drawdown</strong></div>
+        </div>
+        <dl class="facts">
+          <div><dt data-t="f_from1">Gilt ab</dt><dd class="ab">01.12.2026</dd></div>
+          <div><dt data-t="f_for3">Gilt für</dt><dd data-scope="drawdown">Accounts mit Kaufdatum ab 01.12.2026</dd></div>
+        </dl>
+      </li>
+      <li class="change rv" id="legal" data-ab="2026-12-01">
+        <div class="when"><time datetime="2026-12-01">01.12.2026</time><span class="state">Angekündigt</span></div>
+        <h3 data-t="tou_h">Neue Terms of Use und neue Refund Policy</h3>
+        <p data-t="tou_p">Ab dem 01.12.2026 gelten unsere aktualisierten Terms of Use und unsere aktualisierte Refund Policy. Beide Dokumente kannst du hier als PDF laden.</p>
+        <ul class="points">
+          <li data-t="tou_1">Für deinen Account gelten die Parameter, die beim Kauf im Checkout angezeigt werden.</li>
+          <li data-t="tou_2">Jeder Kauf ist eine Einmalzahlung. Es gibt keine Abos und keine wiederkehrenden Abbuchungen.</li>
+          <li data-t="tou_3">Payouts bearbeiten wir innerhalb von 48 Stunden nach Freigabe.</li>
+        </ul>
+        <div class="dls">
+          <a class="dl" href="docs/IQ-Capital-Terms-of-Use.pdf" download>Terms of Use <small>PDF</small></a>
+          <a class="dl" href="docs/IQ-Capital-Refund-Policy.pdf" download>Refund Policy <small>PDF</small></a>
+        </div>
+        <dl class="facts">
+          <div><dt data-t="f_from2">Gilt ab</dt><dd class="ab">01.12.2026</dd></div>
+          <div><dt data-t="f_for4">Gilt für</dt><dd data-scope="legal">Alle Accounts, unabhängig vom Kaufdatum</dd></div>
+        </dl>
+      </li>
+    </ol>
+    <p class="note rv" data-t="note">Alle Regeln und Pläne findest du ab dem 01.12.2026 im Detail auf <a href="https://iqcapital.io">iqcapital.io</a>.</p>
+  </div>
+</section>
+
+<section id="check" class="wrap sec split">
+  <header class="split-head rv">
+    <h2 data-t="c_h">Betrifft <em>mich</em> das?</h2>
+    <p class="lede" data-t="c_l">Zwei Angaben. Dann siehst du, welche Updates für deinen Account gelten.</p>
+  </header>
+  <div class="rv">
+    <form class="form" id="form">
+      <label class="field" for="kauf"><span data-t="c_date">Kaufdatum deines Accounts</span>
+        <input id="kauf" name="kauf" type="date" value="2026-11-10">
+      </label>
+      <div class="field"><span id="wohn-l" data-t="c_res">Dein Wohnsitz</span>
+        <div class="seg" id="seg" role="group" aria-labelledby="wohn-l">
+          <span class="thumb" aria-hidden="true"></span>
+          <button type="button" id="wohn-eu" data-w="eu" aria-pressed="false" data-t="c_eu">In der EU</button>
+          <button type="button" id="wohn-welt" data-w="welt" aria-pressed="true" data-t="c_welt">Außerhalb der EU</button>
+        </div>
+      </div>
+    </form>
+    <div aria-live="polite">
+      <p class="sum"><b id="sum-n">2</b><span id="sum-t">von 5 Updates gelten für deinen Account</span></p>
+      <ul class="res" id="res">
+        <li data-k="rapid"><div><b>Rapid 25K</b><span class="why"></span></div><span class="v"></span></li>
+        <li data-k="flex"><div><b data-t="k_flex">Flex für alle, neu als 25K</b><span class="why"></span></div><span class="v"></span></li>
+        <li data-k="rise"><div><b data-t="k_rise">Auszahlungen über Rise</b><span class="why"></span></div><span class="v"></span></li>
+        <li data-k="drawdown"><div><b data-t="k_dd">Core: neuer Max Drawdown</b><span class="why"></span></div><span class="v"></span></li>
+        <li data-k="legal"><div><b data-t="k_tou">Neue Terms of Use und Refund Policy</b><span class="why"></span></div><span class="v"></span></li>
+      </ul>
+    </div>
+    <p class="small" data-t="c_small">Verbindlich ist immer die Regel, die beim jeweiligen Update steht.</p>
+  </div>
+</section>
+
+<section id="fragen" class="wrap sec">
+  <h2 class="rv" data-t="q_h">Fragen</h2>
+  <div class="faq rv">
+    <details name="faq"><summary><span data-t="q1">Gelten neue Regeln für meinen bestehenden Account?</span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#62716D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></summary><p data-t="a1">Das hängt vom Update ab. Bei jedem Eintrag steht unter „Gilt für“, ob das Kaufdatum zählt oder ob die Regel für alle Accounts gilt. Der neue Max Drawdown bei Core gilt für Accounts mit Kaufdatum ab 01.12.2026.</p></details>
+    <details name="faq"><summary><span data-t="q2">Warum passt ihr Regeln an?</span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#62716D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></summary><p data-t="a2">Damit wir konsistenteres, nachhaltigeres und besseres Trading ermöglichen können. Alles, was zum 01.12. kommt, gehört zu diesem einen Launch: neue Pläne für den Einstieg, schnellere Auszahlungen und ein Regelwerk, das sauberes Risikomanagement belohnt.</p></details>
+    <details name="faq"><summary><span data-t="q3">Wo finde ich alle Regeln im Detail?</span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#62716D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></summary><p data-t="a3">Ab dem 01.12.2026 stehen alle Regeln und Pläne im Detail auf iqcapital.io. Die Terms of Use und die Refund Policy kannst du oben als PDF laden.</p></details>
+    <details name="faq"><summary><span data-t="q4">Wie erfahre ich von einem neuen Update?</span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#62716D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></summary><p data-t="a4">Per E-Mail und im Discord. Diese Seite zeigt immer den aktuellen Stand, mit Datum.</p></details>
+    <details name="faq"><summary><span data-t="q5">An wen wende ich mich bei Fragen zu meinem Account?</span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#62716D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></summary><p data-t="a5">Schreib unserem Support an support@iqcapital.io.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="mark">IQ Capital</div>
+  <p data-t="foot">IQ Capital ist eine Marke der BEYOND IQ CAPITAL Ltd., Saint Lucia. Challenges und Funded Accounts laufen in einer simulierten Umgebung mit virtuellem Kapital. Wir bieten keine Anlageberatung. Vergangene Ergebnisse, auch simulierte, sind keine Garantie für künftige Ergebnisse. Verbindlich sind die Terms of Use in der englischen Fassung.</p>
+</footer>
+</div>
+
+<div class="bar" id="bar">
+  <div class="bar-in">
+    <div><b data-t="bar1">Gilt das für deinen Account?</b><span data-t="bar2">Kaufdatum eingeben, Antwort sofort sehen</span></div>
+    <a class="btn fill" href="#check" data-t="bar3">Account prüfen</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* data-ab an den Anpassungen = Tag, an dem das Update in Kraft tritt.
+     scope 'neu' = gilt nur für Accounts mit Kaufdatum ab diesem Tag, 'alle' = gilt für alle Accounts. */
+  var CONFIG = { launch: '2026-12-01', scope: { drawdown: 'neu', legal: 'alle' } };
+
+  /* Englische Fassung. Die deutsche steht im HTML und wird beim Start eingelesen. */
+  var EN = {
+    n1: 'from Dec 1', n3: 'for everyone?', n4: 'new', n5: 'purchase date',
+    h1: '<span class="w"><span>Our</span></span> <em><span class="w" style="--d:.09s"><span>latest</span></span> <span class="w" style="--d:.18s"><span>updates</span></span></em>',
+    sub: 'What is new. And what we are adjusting on December 1.',
+    lede: 'New plans, faster payouts and a rulebook built for more consistent, more sustainable and better trading. With the date it takes effect and the accounts it applies to.',
+    j1: 'What is new', j2: 'What we are adjusting',
+    s1: 'New', s2: 'Adjustments', s3: 'Does it affect me?', s4: 'Questions',
+    a_h: 'What is <em>new</em>', a_l: 'Two new ways into your Futures funding. And a faster way to your payout.',
+    l_price: 'Price', l_price2: 'Price', l_con: 'Contracts', l_con2: 'Contracts', l_max: 'Max accounts', l_max2: 'Max accounts',
+    rp_price: '$79 with 80% off', fx_price: '$95 with 80% off',
+    v1000: '$1,000', v1000b: '$1,000', v1500: '$1,500', v1500b: '$1,500',
+    v_con: '1 mini / 10 micros', v_con2: '1 mini / 10 micros', v_none1: 'None', v_none2: 'None', v_nonec: 'None',
+    rp_h: 'Rapid 25K: the new way into Futures',
+    rp_p: 'Rapid now comes in a 25K size. It lets you test Rapid at a small price. As always, as a Challenge, as 1D Funded and as 3D Funded.',
+    f_from_a: 'Takes effect', f_from_b: 'Takes effect', f_from1: 'Takes effect', f_from2: 'Takes effect',
+    f_for_a: 'Applies to', f_for_b: 'Applies to', f_for_c: 'Applies to', f_for3: 'Applies to', f_for4: 'Applies to',
+    d_launch_a: 'Dec 1, 2026', d_launch_b: 'Dec 1, 2026',
+    rp_for: 'All new Rapid 25K accounts',
+    fx_h: 'Flex is fully launched. Now also as 25K',
+    fx_p: 'Flex is now open to everyone and gets a new, small plan with the 25K, without a Consistency Rule. For the launch we slightly adjusted Minimum Profit Day, payout cycles and contracts.',
+    fx_mpl: 'Prefer no Daily Loss Limit? Flex 25K is also available with Max Position Loss: $125 with 80% off.',
+    fx_cap: 'Minimum Profit Day on Flex', fx_for: 'All new Flex accounts', fx_btn: 'View Flex',
+    w1: 'Your payout', w5: 'Every step visible', w2: 'Requested', w3: 'On its way', w6: 'Arrived',
+    r_int: 'International', r_live: 'Live', r_eu: 'Inside the EU', r_wip: 'Launch in progress',
+    r_h: 'Your international payout now runs through Rise',
+    r_p: 'From now on we send international payouts through Rise. For you that means extremely fast payouts where you can follow every step. For the EU, the launch is in progress.',
+    r_fine: 'The Rise invitation goes to the email address of your IQ Capital account.',
+    f_since: 'In effect since', r_since: 'Live now', r_for: 'Payouts outside the EU', f_buy: 'Purchase date', r_buy: 'Does not matter',
+    xm_tag: 'Also from Dec 1',
+    xm_p: '<b>Our Christmas calendar goes live.</b> From December 1 you will find our best offers and prizes on iqcapital.io every day. We will be in touch with separate messages about it.',
+    b_h: 'What we are <em>adjusting</em>', b_l: 'Two adjustments, both with a date. They make sure we can offer more consistent, more sustainable and better trading.',
+    dd_h: 'Core: new Max Drawdown',
+    dd_p: 'On Core you will trade with a tighter Max Drawdown. This applies to both variants (Daily Loss Limit and Max Position Loss), in the Challenge, in the funded stage and on Instant Funded. Clean risk management pays off even more clearly.',
+    old1: 'Until now', old2: 'Until now', new1: 'New', new2: 'New',
+    dd_o50: '$3,000 Max Drawdown', dd_n50: '$2,000 Max Drawdown', dd_o100: '$5,000 Max Drawdown', dd_n100: '$3,000 Max Drawdown',
+    tou_h: 'New Terms of Use and new Refund Policy',
+    tou_p: 'Our updated Terms of Use and our updated Refund Policy take effect on December 1, 2026. You can download both documents here as PDFs.',
+    tou_1: 'Your account runs on the parameters shown at checkout at the time of purchase.',
+    tou_2: 'Every purchase is a one-time payment. No subscriptions, no recurring charges.',
+    tou_3: 'We process payouts within 48 hours of approval.',
+    note: 'From December 1, 2026 you will find all rules and plans in detail on <a href="https://iqcapital.io">iqcapital.io</a>.',
+    c_h: 'Does this affect <em>me?</em>', c_l: 'Two details. Then you see which updates apply to your account.',
+    c_date: 'Purchase date of your account', c_res: 'Your residence', c_eu: 'In the EU', c_welt: 'Outside the EU',
+    k_flex: 'Flex for everyone, new as 25K', k_rise: 'Payouts through Rise', k_dd: 'Core: new Max Drawdown', k_tou: 'New Terms of Use and Refund Policy',
+    c_small: 'The rule stated in each update is always the binding one.',
+    q_h: 'Questions',
+    q1: 'Do new rules apply to my existing account?', a1: 'That depends on the update. Each entry states under “Applies to” whether the purchase date matters or whether the rule applies to all accounts. The new Max Drawdown on Core applies to accounts purchased on or after Dec 1, 2026.',
+    q2: 'Why are you adjusting rules?', a2: 'So we can offer more consistent, more sustainable and better trading. Everything coming on December 1 is part of this one launch: new entry plans, faster payouts and a rulebook that rewards clean risk management.',
+    q3: 'Where can I find all rules in detail?', a3: 'From December 1, 2026 all rules and plans are listed in detail on iqcapital.io. You can download the Terms of Use and the Refund Policy above as PDFs.',
+    q4: 'How do I hear about a new update?', a4: 'By email and on Discord. This page always shows the current status, with dates.',
+    q5: 'Who do I contact with questions about my account?', a5: 'Email our support at support@iqcapital.io.',
+    foot: 'IQ Capital is a brand of BEYOND IQ CAPITAL Ltd., Saint Lucia. Challenges and funded accounts run in a simulated environment with virtual funds. We do not provide investment advice. Past performance, including simulated results, does not indicate future results. The English version of the Terms of Use is binding.',
+    bar1: 'Does this apply to your account?', bar2: 'Enter your purchase date, see the answer right away', bar3: 'Check account'
+  };
+  /* Texte, die das Skript selbst zusammensetzt */
+  var L = {
+    de: {
+      nav: 'Bereiche der Seite', announced: 'Angekündigt', live: 'In Kraft',
+      all: 'Alle Accounts, unabhängig vom Kaufdatum', from: function(d){ return 'Accounts mit Kaufdatum ab ' + d; },
+      tomorrow: 'morgen', inDays: function(n){ return 'in ' + n + ' Tagen'; },
+      left: function(n){ return (n === 1 ? 'Tag' : 'Tage') + ' bis zum Launch'; },
+      yes: 'Gilt für dich', no: 'Betrifft dich nicht', opt: 'Deine Wahl', soon: 'Kommt bald', missing: 'Kaufdatum fehlt',
+      riseY: 'Dein Payout läuft über Rise.', riseN: 'Für die EU ist der Launch in Arbeit.',
+      rapid: function(d){ return 'Gilt, sobald du einen Rapid-25K-Account kaufst. Verfügbar ab ' + d + '.'; },
+      flex: function(d){ return 'Gilt, sobald du einen Flex-Account kaufst. Verfügbar ab ' + d + '.'; },
+      allFrom: function(d){ return 'Gilt ab ' + d + ' für alle Accounts, unabhängig vom Kaufdatum.'; },
+      enter: 'Trag dein Kaufdatum ein.',
+      after: function(d){ return 'Dein Account wurde ab dem ' + d + ' gekauft.'; },
+      before: function(d){ return 'Gekauft vor dem ' + d + '. Für deinen Account gilt die bisherige Regel.'; },
+      sum: function(n){ return (n === 1 ? 'von 5 Updates gilt' : 'von 5 Updates gelten') + ' für deinen Account'; }
+    },
+    en: {
+      nav: 'Page sections', announced: 'Announced', live: 'In effect',
+      all: 'All accounts, regardless of purchase date', from: function(d){ return 'Accounts purchased on or after ' + d; },
+      tomorrow: 'tomorrow', inDays: function(n){ return 'in ' + n + ' days'; },
+      left: function(n){ return (n === 1 ? 'day' : 'days') + ' until launch'; },
+      yes: 'Applies to you', no: 'Does not affect you', opt: 'Your choice', soon: 'Coming soon', missing: 'Purchase date missing',
+      riseY: 'Your payout runs through Rise.', riseN: 'For the EU, the launch is in progress.',
+      rapid: function(d){ return 'Applies as soon as you buy a Rapid 25K account. Available from ' + d + '.'; },
+      flex: function(d){ return 'Applies as soon as you buy a Flex account. Available from ' + d + '.'; },
+      allFrom: function(d){ return 'Applies to all accounts from ' + d + ', regardless of purchase date.'; },
+      enter: 'Enter your purchase date.',
+      after: function(d){ return 'Your account was purchased on or after ' + d + '.'; },
+      before: function(d){ return 'Purchased before ' + d + '. The previous rule applies to your account.'; },
+      sum: function(n){ return (n === 1 ? 'of 5 updates applies' : 'of 5 updates apply') + ' to your account'; }
+    }
+  };
+
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var pad = function(n){ return n < 10 ? '0' + n : '' + n; };
+  var now = new Date();
+  var today = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var lang = 'de';
+  var fmt = function(iso){ var p = iso.split('-'); return lang === 'en' ? MON[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0] : p[2] + '.' + p[1] + '.' + p[0]; };
+  var daysTo = function(iso){ return Math.round((new Date(iso + 'T00:00:00') - new Date(today + 'T00:00:00')) / 86400000); };
+  var AB = {}, DE = {}, wohn = 'welt';
+  var statics = $$('[data-t]');
+  statics.forEach(function(el){ DE[el.dataset.t] = el.innerHTML; });
+
+  var seg = $('#seg'), spy = $('#spy'), langBox = $('#lang');
+
+  function slide(box, el){
+    var t = $('.thumb', box); if (!t || !el) return;
+    t.style.width = el.offsetWidth + 'px';
+    t.style.translate = el.offsetLeft + 'px 0';
+  }
+
+  /* Alle datumsabhängigen Texte setzen */
+  function dates(){
+    var nextDate = null, t = L[lang];
+    $$('.change').forEach(function(li){
+      var iso = li.dataset.ab; AB[li.id] = iso;
+      var live = iso <= today;
+      $('.state', li).textContent = live ? t.live : t.announced;
+      $$('time', li).forEach(function(x){ x.textContent = fmt(iso); });
+      $$('.ab', li).forEach(function(x){ x.textContent = fmt(iso); });
+      if (!live && (!nextDate || iso < nextDate)) nextDate = iso;
+    });
+    $$('[data-scope]').forEach(function(el){
+      var id = el.dataset.scope;
+      el.textContent = CONFIG.scope[id] === 'alle' ? t.all : t.from(fmt(AB[id]));
+    });
+    var big = $('#cd-big');
+    if (nextDate) {
+      var d = daysTo(nextDate);
+      $('#cd-hero').textContent = d === 1 ? t.tomorrow : t.inDays(d);
+      big.hidden = false; big.dataset.target = d;
+      $('b', big).textContent = d; $('span', big).textContent = t.left(d);
+    } else { $('#cd-hero').textContent = ''; big.hidden = true; }
+  }
+
+  /* Betrifft mich das? */
+  function byDate(id, kauf){
+    var iso = AB[id], t = L[lang];
+    if (CONFIG.scope[id] === 'alle') return ['yes', t.yes, t.allFrom(fmt(iso))];
+    if (!kauf) return ['no', t.missing, t.enter];
+    if (kauf >= iso) return ['yes', t.yes, t.after(fmt(iso))];
+    return ['no', t.no, t.before(fmt(iso))];
+  }
+  function check(quiet){
+    var kauf = $('#kauf').value, t = L[lang], launch = fmt(CONFIG.launch);
+    var out = {
+      rapid: ['opt', t.opt, t.rapid(launch)],
+      flex: ['opt', t.opt, t.flex(launch)],
+      rise: wohn === 'welt' ? ['yes', t.yes, t.riseY] : ['no', t.soon, t.riseN],
+      drawdown: byDate('drawdown', kauf),
+      legal: byDate('legal', kauf)
+    };
+    var n = 0;
+    $$('#res li').forEach(function(li){
+      var o = out[li.dataset.k], v = $('.v', li);
+      if (o[0] === 'yes') n++;
+      var changed = v.textContent !== o[1];
+      li.className = o[0];
+      v.textContent = o[1];
+      $('.why', li).textContent = o[2];
+      if (changed && !quiet) { void li.offsetWidth; li.classList.add('flash'); }
+    });
+    var s = $('#sum-n');
+    if (s.textContent !== '' + n && !quiet) { s.classList.remove('pop'); void s.offsetWidth; s.classList.add('pop'); }
+    s.textContent = n;
+    $('#sum-t').textContent = t.sum(n);
+  }
+  $('#kauf').addEventListener('input', function(){ check(); });
+  $('#form').addEventListener('submit', function(e){ e.preventDefault(); });
+  $$('button', seg).forEach(function(bn){
+    bn.addEventListener('click', function(){
+      wohn = bn.dataset.w;
+      $$('button', seg).forEach(function(x){ x.setAttribute('aria-pressed', x === bn ? 'true' : 'false'); });
+      slide(seg, bn); check();
+    });
+  });
+
+  /* Sprache */
+  function setLang(l, save){
+    lang = l === 'en' ? 'en' : 'de';
+    document.documentElement.lang = lang;
+    statics.forEach(function(el){
+      var k = el.dataset.t, html = lang === 'en' && EN[k] != null ? EN[k] : DE[k];
+      if (el.innerHTML !== html) el.innerHTML = html;
+    });
+    spy.setAttribute('aria-label', L[lang].nav);
+    $$('button', langBox).forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.lang === lang ? 'true' : 'false'); });
+    dates(); check(true); layout();
+    if (save) { try { localStorage.setItem('iq-updates-lang', lang); } catch (e) {} }
+  }
+  $$('button', langBox).forEach(function(bn){ bn.addEventListener('click', function(){ setLang(bn.dataset.lang, true); }); });
+
+  /* Scroll: Navigation, Zeitleiste, Leiste unten */
+  var links = $$('a', spy), ids = ['neu', 'anpassungen', 'check', 'fragen'];
+  var hero = $('.hero'), bar = $('#bar'), lines = $$('.timeline'), ticking = false;
+  function onScroll(){
+    ticking = false;
+    var vh = window.innerHeight, act = ids[0];
+    ids.forEach(function(id){ if ($('#' + id).getBoundingClientRect().top < vh * 0.42) act = id; });
+    links.forEach(function(a){
+      var on = a.getAttribute('href') === '#' + act;
+      a.classList.toggle('on', on);
+      if (on) slide(spy, a);
+    });
+    bar.classList.toggle('show', hero.getBoundingClientRect().bottom < 0);
+    lines.forEach(function(l){
+      var r = l.getBoundingClientRect();
+      if (!r.height) return;
+      l.style.setProperty('--p', Math.max(0, Math.min(1, (vh * 0.62 - r.top) / r.height)).toFixed(3));
+    });
+  }
+  function layout(){
+    slide(seg, $('[aria-pressed="true"]', seg));
+    slide(langBox, $('[aria-pressed="true"]', langBox));
+    onScroll();
+  }
+  window.addEventListener('scroll', function(){ if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+
+  /* Sanftes Springen zu Bereichen */
+  $$('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var t = $(a.getAttribute('href')); if (!t) return;
+      e.preventDefault();
+      t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  /* Einblenden und Zähler, sobald etwas ins Bild kommt */
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+        var big = $('#cd-big', e.target);
+        if (big && !still && !big.hidden) {
+          var b = $('b', big), to = +big.dataset.target, t0 = null, from = to + 6;
+          var step = function(ts){
+            if (!t0) t0 = ts;
+            var k = Math.min(1, (ts - t0) / 900), ease = 1 - Math.pow(1 - k, 3);
+            b.textContent = Math.round(from + (+big.dataset.target - from) * ease);
+            if (k < 1) requestAnimationFrame(step); else b.textContent = big.dataset.target;
+          };
+          requestAnimationFrame(step);
+        }
+      });
+    });
+    $$('.rv').forEach(function(el){ io.observe(el); });
+  } else { $$('.rv').forEach(function(el){ el.classList.add('in'); }); }
+
+  /* Gemalte Kacheln in IQ-Grün */
+  var PALS = {
+    mint: { base: '#CFEBDD', dark: '#1A6B57', c: ['#D0EED4', '#A9DDC4', '#F4F6EA', '#6DBFA3', '#E6F5EC', '#FFFFFF', '#87F8E7', '#DCC9A2'] },
+    deep: { base: '#0B3A33', dark: '#02110F', c: ['#003828', '#0F5A49', '#1AA87F', '#0D2922', '#228E71', '#87F8E7', '#D0EED4', '#B08D57'] }
+  };
+  function rng(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function paint(c){
+    var pal = PALS[c.dataset.pal], r = rng(+c.dataset.seed || 1), box = c.getBoundingClientRect();
+    var d = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(2, Math.round(box.width)), h = Math.max(2, Math.round(box.height));
+    c.width = w * d; c.height = h * d;
+    var x = c.getContext('2d'); if (!x) return;
+    x.scale(d, d); x.fillStyle = pal.base; x.fillRect(0, 0, w, h);
+    x.lineCap = 'round'; x.lineJoin = 'round';
+    var i, s, y, x0, len, th, a, px, py;
+    for (i = 0; i < 170; i++) {
+      y = r() * h; x0 = (r() * 1.3 - 0.3) * w; len = (0.25 + r() * 0.9) * w; th = 6 + r() * r() * 90; a = (r() - 0.5) * 0.3;
+      x.strokeStyle = pal.c[Math.floor(r() * pal.c.length)]; x.globalAlpha = 0.08 + r() * 0.34; x.lineWidth = th;
+      x.beginPath(); x.moveTo(x0, y);
+      for (s = 1; s <= 3; s++) { px = x0 + len * s / 3; py = y + Math.tan(a) * len * s / 3 + (r() - 0.5) * th * 0.8; x.quadraticCurveTo(px - len / 6, py + (r() - 0.5) * th, px, py); }
+      x.stroke();
+    }
+    for (i = 0; i < 260; i++) {
+      x.globalAlpha = 0.05 + r() * 0.08; x.lineWidth = 0.6 + r() * 1.4; x.strokeStyle = r() > 0.5 ? '#FFFFFF' : pal.dark;
+      y = r() * h; x0 = r() * w; len = (0.1 + r() * 0.5) * w;
+      x.beginPath(); x.moveTo(x0, y); x.lineTo(x0 + len, y + (r() - 0.5) * 14); x.stroke();
+    }
+    x.globalAlpha = 1;
+  }
+  var canv = $$('.paint');
+  function paintAll(){ canv.forEach(paint); }
+
+  /* Maus: Fenster in den Kacheln und Randnotizen bewegen sich leicht mit */
+  if (!still && window.matchMedia('(hover: hover)').matches) {
+    $$('.tile').forEach(function(t){
+      var win = $('.win', t);
+      t.addEventListener('pointermove', function(e){
+        var r = t.getBoundingClientRect();
+        win.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5) * 16 + 'px');
+        win.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5) * 12 + 'px');
+      });
+      t.addEventListener('pointerleave', function(){ win.style.setProperty('--px', '0px'); win.style.setProperty('--py', '0px'); });
+    });
+    var notes = $$('.notes span');
+    hero.addEventListener('pointermove', function(e){
+      var r = hero.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
+      notes.forEach(function(n){ var k = +n.dataset.d; n.style.translate = (nx * k) + 'px ' + (ny * k) + 'px'; });
+    });
+  }
+
+  var rt;
+  window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ paintAll(); layout(); }, 150); });
+
+  /* Start: gespeicherte Sprache, sonst Deutsch */
+  var start = 'de';
+  try { start = localStorage.getItem('iq-updates-lang') || 'de'; } catch (e) { start = 'de'; }
+  paintAll();
+  setLang(start, false);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+})();
+</script>
+</body>
+</html>
